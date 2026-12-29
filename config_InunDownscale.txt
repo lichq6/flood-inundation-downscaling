@@ -1,0 +1,63 @@
+########################################################################
+# Control file for the flood inundation downscaling algorithm
+# (offline mode)
+########################################################################
+
+# Build command (adjust the Python include/lib paths to your environment):
+#   gcc -g3 downscaling_inundation.c -o Inundation.exe \
+#       -I/home/chaoqun.li/anaconda3/envs/geopandas2/include/python3.9 \
+#       -lpython3.9 -L/home/chaoqun.li/anaconda3/envs/geopandas2/lib -lm -fopenmp
+#
+# Usage:
+#   ./Inundation.exe config_InunDownscale.txt
+
+# Number of OpenMP threads; keep it small (< 10) for small regions.
+Num_Threds      48
+
+# Simulation time range. The algorithm computes the daily maximum inundation depth.
+# The end day is exclusive (the loop stops BEFORE END_DAY).
+START_YEAR      2004
+START_MONTH     1
+START_DAY       1
+END_YEAR        2024
+END_MONTH       1
+END_DAY         1
+
+# High-resolution DEM (raw float32 binary), used as the computation grid.
+FILE_DEM_BIN    /home/chaoqun.li/data2/new_hainan/downscaling/FABDEM_nandujiang_addBuildingHeight_new.bin
+
+# Same DEM as GeoTIFF, used to read the geo-transform and as the output grid.
+FILE_DEM_TIF    /home/chaoqun.li/data2/new_hainan/downscaling/fabdem_nandujiang_byMERIT90m_AddOutletSubBasin.tif
+
+# Land-cover raster; set to "None" to disable land-cover masking.
+FILE_LANDCOVER_BIN    None
+
+# Input directory containing the coarse routed-runoff files Routed_YYYYMMDDHH.bin.
+# Must end with "/".
+PATH_MODEL_RESULT    /home/chaoqun.li/data2/new_hainan/out/3.output_1km_ByCocalied/
+
+# Output directory for the downscaled inundation GeoTIFFs. Must end with "/".
+PATH_OUTPUT    /data3/chaoqun.li/downscaling/out/S2D2/
+
+# Model time step in hours (steps per day = 24 / MODEL_TIME_STEP).
+MODEL_TIME_STEP    24
+
+# Output: one GeoTIFF per day, named Inundation_YYYYMMDD00.tif
+# (float32, unit m, NoData = -9999).
+
+# Downscaling parameters and grid geometry for the current domain.
+GRAD_THRESHOLD      0.007          # Convergence threshold for the average water-surface gradient.
+
+# Coarse routed grid geometry.
+Row_Routed          252
+Col_Routed          360
+ll_Lon_Routed       108.4
+ll_Lat_Routed       18.10
+resolution_Routed   0.0083333333
+
+# Fine DEM grid geometry.
+Row_Dem             4107
+Col_Dem             4887
+ll_Lon_Dem          109.211666666667
+ll_Lat_Dem          18.9383333333
+resolution_Dem      0.0002777777
