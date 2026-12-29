@@ -1,0 +1,30 @@
+# Backup and temporary files
+*.bak
+*.bak_*
+*.tmp
+*~
+
+# Large raster / model data (not distributed with the source repository)
+*.bin
+*.tif
+*.tiff
+*.hdf
+*.nc
+
+# Compiled binaries and build artifacts
+*.exe
+*.o
+*.obj
+*.a
+*.so
+*.dll
+*.dylib
+
+# IDE and OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# WorkBuddy workspace data
+.workbuddy/
